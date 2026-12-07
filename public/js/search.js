@@ -36,7 +36,7 @@ function showResults(results){
         // Create hyperlink to page
         const link = document.createElement("a")
         link.textContent = page.title
-        link.href = `/${page.title}`
+        link.href = `/${encodeURIComponent(page.title)}`
         link.classList.add("searchLink")
         // Create display of bio underneath link
         const description = document.createElement("p")

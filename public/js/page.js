@@ -191,7 +191,7 @@ async function buildPage(page){
                         sectionOb.appendChild(document.createElement("br"))
                     }
                     element = document.createElement("a")
-                    element.href = `/${value}`
+                    element.href = `/${encodeURIComponent(value)}`
                     element.style.position = "relative"
                     element.style.padding = "10px 10px"
 
