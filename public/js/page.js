@@ -138,7 +138,6 @@ async function buildPage(page){
                     sectionOb.appendChild(element)
                     break
                 case "i":
-                    console.log(lastElement)
                     if (lastElement == "p"){
                         sectionOb.appendChild(document.createElement("br"))
                         sectionOb.appendChild(document.createElement("br"))
