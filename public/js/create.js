@@ -898,7 +898,7 @@ async function save(){
         .then(res => res.json())
         .then(data => {
             console.log('Saved:', data);
-            window.location.href = `/${jsonExport.title}`;
+            window.location.href = `/${encodeURIComponent(jsonExport.title)}`;
         })
         .catch(err => {
             console.error('Save failed:', err);
