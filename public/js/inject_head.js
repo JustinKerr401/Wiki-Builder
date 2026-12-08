@@ -28,7 +28,7 @@ async function init(){
         // Add font to headers
     const headerFont = document.createElement("style")
     headerFont.textContent = `
-        h1, h2, h3, h4, #header a, .searchLink, .searchLink:visited, .dropDown1{
+        h1, h2, h3, h4, #header a, .searchLink, .searchLink:visited, .dropDown1, .dropDown1 *{
             font-family: ${wikiFont.wikiFont}
         }
     `;
@@ -65,9 +65,9 @@ async function init(){
         if (ob.parent === "root" && ob.title !== "Home" ) pages.push(ob.title)
     }
     pages.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
-    console.log(pages)
     for (let page of pages){
         const div = document.createElement("div")
+        div.classList.add("navbarDiv")
         header.appendChild(div)
         const link = document.createElement("a")
         link.href = `/${encodeURIComponent(page)}`
@@ -76,9 +76,9 @@ async function init(){
         div.addEventListener("mouseenter", async () => {
             await buildDropDowns(page, div, "on")
         })
-        div.addEventListener("mouseleave", async () => {
-            await buildDropDowns(page, div, "off")
-        })
+        //div.addEventListener("mouseleave", async () => {
+            //await buildDropDowns(page, div, "off")
+        //})
     }
     // Search bar
     const search = document.createElement("input")
@@ -183,7 +183,6 @@ async function buildDropDowns(referenceText, reference, onOrOff){
     // Get children pages
     const res = await fetch('/titles');
     const children = (await res.json()).filter(p => p.parent == referenceText);
-    console.log(children)
     // Iterate through the sections of parent page
     const contentsPull = await fetch(`/contents/${referenceText}`);
     const contents = await contentsPull.json()
@@ -203,7 +202,6 @@ async function buildDropDowns(referenceText, reference, onOrOff){
             }
             // If encountering a child page, not it
             if (keyValue[0].charAt(0) == "p" && children.some(child => child.title === keyValue[1])){
-                console.log("keyValue[1]: ", keyValue[1])
                 const index = children.findIndex(item => item.title === keyValue[1])
                 if (index !== -1) {
                     subPages.push(children[index].title)
@@ -212,7 +210,6 @@ async function buildDropDowns(referenceText, reference, onOrOff){
             }
         }
     }
-    console.log("subPages; \n", subPages, "\nChildren; \n", children)
     // If a header is encountered, note it
         // After a given header, note all web pages
     // If a second header is encountered, finalize the previous one
@@ -222,12 +219,48 @@ async function buildDropDowns(referenceText, reference, onOrOff){
 }
 
 function buildDropDownOptions(reference, header, subPages){
+    console.log("Header: ", header, "\nSubpages: ", subPages)
+    // Set div for optimal mouseenter + mouseleave
+    const div = document.createElement("div")
+    reference.appendChild(div)
+    // Referencing dimensions
+    const rect = reference.getBoundingClientRect()
+    const divRect = div.getBoundingClientRect()
+    // Create drop down openers
     const text = document.createElement("p")
     text.style.color = "black"
     text.style.textDecoration = "none"
     text.style.fontSize = "20px"
     text.textContent = header
-    reference.appendChild(text)
+    text.style.padding = "10px"
+    text.style.margin = "0px"
+    text.style.width = `${rect.width}px`
+    text.style.boxSizing = "border-box"
+    div.appendChild(text)
+    // Now, set the second drop down menu
+    div.addEventListener("mouseenter", async () => {
+        // Create div to store links
+        const linkDiv = document.createElement("div")
+        // Set its metadata
+        linkDiv.style.position = "absolute";
+        linkDiv.style.top = `${rect.top + window.scrollY}px`
+        linkDiv.style.left = `${divRect.right + window.scrollX}px`
+        linkDiv.classList.add("dropDown2")
+        // Add DIV to the DOM
+        div.appendChild(linkDiv);
+        // Append links
+        for (let link of subPages){
+            console.log(link)
+            const a = document.createElement("a")
+            a.style.color = "black"
+            a.style.textDecoration = "none"
+            a.style.fontSize = "20px"
+            a.textContent = link
+            a.href = `/${link}`
+            linkDiv.appendChild(a)
+            console.log("appended link to linkDiv")
+        }
+    })
 }
 
 init()
