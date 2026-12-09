@@ -9,7 +9,6 @@ async function init(){
 
         const wikiFontRequest = await fetch('currentWikiFont')
         const font = await wikiFontRequest.json()
-        console.log(font)
         document.getElementById("headerFont").value = font.wikiFont
 
 }
@@ -65,7 +64,6 @@ async function submitImages(){
 async function submitFont(){
     try{
         const chosenFont = document.getElementById("headerFont").value
-        console.log(chosenFont)
         if (chosenFont != "") {
             await fetch('/saveFont', {
                 method: 'POST',
@@ -81,6 +79,28 @@ async function submitFont(){
         } else {
             window.alert("Choose a font to submit")
         }
+    } catch (err){
+        alert(err)
+    }
+    
+    
+}
+
+async function submitColor(){
+    try{
+        console.log(document.getElementById("colorPicker").value)
+        const chosenColor = document.getElementById("colorPicker").value
+        await fetch('/saveColor', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                color: chosenColor
+            })
+        })
+        window.alert("Color successfully changed!")
+        window.location.href='/wiki%20settings'
     } catch (err){
         alert(err)
     }

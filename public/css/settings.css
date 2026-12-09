@@ -62,6 +62,17 @@ main{
     grid-column-end: 3;
 }
 
+#submitColor{
+    border: 1px solid;
+    border-radius: 20px;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+    margin: 20px 0px;
+    font-size: 2.5rem;
+    background-color: white;
+}
+
 #imageSettings{
     background-color: hsl(0, 0%, 80%);
     display: grid;
@@ -94,4 +105,27 @@ main{
 
 #headerFont{
     height: 40px;
+}
+
+#colorSettings{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    background-color: hsl(0, 0%, 80%);
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#colorPicker{
+    width: 200px;
+    height: 100px;
+}
+
+#simpleSettings{
+    display: flex;
+    justify-content: space-evenly;
+    width: 100%;
 }

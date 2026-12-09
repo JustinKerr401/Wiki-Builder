@@ -267,7 +267,8 @@ router.post('/selectWiki', async (req, res) => {
     if (!present){
       await db.collection('WikiSettings').insertOne({
         wiki: wikiName,
-        font: "Oswald"
+        font: "Oswald",
+        color: "#ffffff"
       })
     }
 
@@ -653,6 +654,34 @@ router.post('/saveFont', async (req, res) => {
 
 })
 
+router.post('/saveColor', async (req, res) => {
+  const selectedColor = req.body.color
+  const db = mongoose.connection.db;
+
+  //Get current wiki
+  const settings = await db.collection('Settings').findOne({});
+  const currentWiki = settings.currentWiki;
+
+  // Update the font
+  await db.collection('WikiSettings').updateOne(
+    { wiki: currentWiki },
+    {
+      $set: {
+        wiki: currentWiki,
+        color: selectedColor
+      }
+    },
+    {
+      upsert: true
+    }
+  );
+
+    res.json({
+      success: true
+    });
+
+})
+
 router.get('/currentWikiFont', async (req, res) => {
   const db = mongoose.connection.db;
 
@@ -664,6 +693,19 @@ router.get('/currentWikiFont', async (req, res) => {
   const font = wikiSettings.font
 
   res.json({ wikiFont: font });
+})
+
+router.get('/currentWikiColor', async (req, res) => {
+  const db = mongoose.connection.db;
+
+  //Get current wiki
+  const settings = await db.collection('Settings').findOne({});
+  const currentWiki = settings.currentWiki;
+  // Get font of current wiki
+  const wikiSettings = await db.collection('WikiSettings').findOne({wiki: currentWiki})
+  const wikiColor = wikiSettings.color
+
+  res.json({ color: wikiColor });
 })
 
 

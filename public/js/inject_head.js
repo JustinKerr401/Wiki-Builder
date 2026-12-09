@@ -17,6 +17,8 @@ async function init(){
         // Get the font and add reference to header
     const wikiFontResponse = await fetch('/currentWikiFont')
     const wikiFont = await wikiFontResponse.json()
+    const wikiColorPull = await fetch('/currentWikiColor')
+    const wikiColor = await wikiColorPull.json()
     const fontUrlName = wikiFont.wikiFont.replace(/ /g, '+');
 
     const font = document.createElement("style")
@@ -29,6 +31,9 @@ async function init(){
     headerFont.textContent = `
         h1, h2, h3, h4, #header a, .searchLink, .searchLink:visited, .mainDropDown{
             font-family: ${wikiFont.wikiFont}
+        }
+        header, .mainDropDown, .secondaryDropDown{
+            background-color: color-mix(in srgb, ${wikiColor.color} 60%, transparent)
         }
     `;
     document.head.appendChild(headerFont)
@@ -200,14 +205,18 @@ async function headerHover(mouseOver, holdingDiv, pageName){
                 // Case of a new header
             if (headers.includes(keyValuePair[0].slice(0, 2))){
                 // Create drop down element if there are subPages attached to the last header
-                if (subPages.length > 0) createDropDownItem(mainDropDown, header, subPages)
+                if (subPages.length > 0) {
+                    createDropDownItem(mainDropDown, header, subPages)
+                }
                 // Reset holding variables
                 subPages = []
                 header = keyValuePair[1]
             }
 
                 // Case of a page
-            else if (keyValuePair[0].charAt(0) == "p" && children.some(child => child.title === keyValuePair[1])){
+            else if (keyValuePair[0].charAt(0) == "p" 
+                && children.some(child => child.title === keyValuePair[1]) 
+                && header !== pageName ){
                 const index = children.findIndex(item => item.title === keyValuePair[1])
                 if (index !== -1) {
                     subPages.push(children[index].title)

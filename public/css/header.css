@@ -2,7 +2,6 @@ header{
     position: relative;
     top: 0px;
     left: 0px;
-    background-image: url("../images/bar.png");
     height: 100px;
     width: 100%;
     display: flex;
@@ -39,7 +38,6 @@ header{
 }
 
 .headerLinkHolder{
-    border: 1px solid red;
     height: 100%;
     align-content: center;
 }
@@ -47,7 +45,6 @@ header{
 .mainDropDown, .secondaryDropDown{
     display: flex;
     flex-direction: column;
-    background-color: hsl(0, 0%, 74%);
 }
 
 .mainDropDown *, .secondaryDropDown a{
