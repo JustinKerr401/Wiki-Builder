@@ -173,7 +173,6 @@ async function headerHover(mouseOver, holdingDiv, pageName){
     // Iterate through the sections of parent page
     const contentsPull = await fetch(`/contents/${pageName}`);
     const contents = await contentsPull.json()
-    console.log("Children: ", children, "\nContents: ", contents)
 
         // Building dropdown menu
     const mainDropDown = document.createElement("div")
@@ -194,14 +193,12 @@ async function headerHover(mouseOver, holdingDiv, pageName){
     let subPages = []
     for (let section of contents.sections){
         for (let keyValuePair of Object.entries(section)){
-            console.log(keyValuePair)
             const headers = ["1h", "2h", "3h"]
 
             // Test if the keyValuePair satisfies either condition
 
                 // Case of a new header
             if (headers.includes(keyValuePair[0].slice(0, 2))){
-                console.log(`Subpages of ${header}: `, subPages)
                 // Create drop down element if there are subPages attached to the last header
                 if (subPages.length > 0) createDropDownItem(mainDropDown, header, subPages)
                 // Reset holding variables
@@ -222,7 +219,6 @@ async function headerHover(mouseOver, holdingDiv, pageName){
     // Any final subpages to add?
     if (subPages.length !== 0) createDropDownItem(mainDropDown, header, subPages)
     // Any children left over?
-    console.log("The children that are left: ", children)
     children.sort((a, b) => a.title.localeCompare(b.title));
     const headerLinkHolderRect = mainDropDown.parentElement.getBoundingClientRect()
     for (let child of children){
@@ -231,6 +227,12 @@ async function headerHover(mouseOver, holdingDiv, pageName){
         a.textContent = child.title
         a.style.width = `${headerLinkHolderRect.width}px`
         mainDropDown.appendChild(a)
+        // Clear any other secondary drop downs if hovering over one of these links
+        a.addEventListener("mouseenter", () => {
+            document.querySelectorAll(".secondaryDropDown").forEach(dropdown => {
+                dropdown.remove()
+            })
+        }) 
     }
 }
 
@@ -247,6 +249,9 @@ function createDropDownItem(mainDropDown, header, subPages){
     text.style.width = `${headerLinkHolderRect.width}px`
     mainDropDown.appendChild(text)
 
+    // Relative location of that item
+    const textRect = text.getBoundingClientRect()
+
     // When hovering over the p element, create a secondary drop down
     text.addEventListener("mouseenter", () => {
 
@@ -258,18 +263,24 @@ function createDropDownItem(mainDropDown, header, subPages){
         // The holding div for the drop down
         const secondaryDropDown = document.createElement("div")
         secondaryDropDown.style.position = "absolute";
-        secondaryDropDown.style.top = `${headerLinkHolderRect.bottom + window.scrollY}px`;
         secondaryDropDown.style.left = `${headerLinkHolderRect.left + headerLinkHolderRect.width + window.scrollX}px`;
         secondaryDropDown.classList.add("secondaryDropDown")
         headerLinkHolder.appendChild(secondaryDropDown)
 
         // Fill the secondary drop down
-        console.log(subPages)
         for (let subPage of subPages){
             const a = document.createElement("a")
             a.textContent = subPage
             a.href = `/${subPage}`
             secondaryDropDown.appendChild(a)
+        }
+
+        // Set drop down to proper height
+        secondaryDropDown.style.bottom = `${headerLinkHolderRect.bottom - textRect.bottom}px`
+        const sddRect = secondaryDropDown.getBoundingClientRect()
+        if (sddRect.top < headerLinkHolderRect.bottom){
+            secondaryDropDown.style.bottom = "auto"
+            secondaryDropDown.style.top = `${headerLinkHolderRect.bottom - headerLinkHolderRect.top}px`
         }
     })
 }
