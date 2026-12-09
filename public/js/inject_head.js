@@ -33,7 +33,7 @@ async function init(){
             font-family: ${wikiFont.wikiFont}
         }
         header, .mainDropDown, .secondaryDropDown{
-            background-color: color-mix(in srgb, ${wikiColor.color} 60%, transparent)
+            background-color: color-mix(in srgb, ${wikiColor.color} 90%, transparent)
         }
     `;
     document.head.appendChild(headerFont)
