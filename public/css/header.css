@@ -15,7 +15,7 @@ header{
     margin-top: 10px;
 }
 
-#header a{
+.headerLink{
     color: black;
     text-decoration: none;
     font-size: 32px;
@@ -23,10 +23,6 @@ header{
 
 #header input{
     height: 28px;
-}
-
-#header a:hover{
-    font-size: 32px;
 }
 
 .moveBtn{
@@ -40,4 +36,25 @@ header{
 
 .moveBtn:active{
     background-color: hsl(0, 0%, 100%);
+}
+
+.headerLinkHolder{
+    border: 1px solid red;
+    height: 100%;
+    align-content: center;
+}
+
+.mainDropDown, .secondaryDropDown{
+    display: flex;
+    flex-direction: column;
+    background-color: hsl(0, 0%, 74%);
+}
+
+.mainDropDown *, .secondaryDropDown a{
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 10px;
+    margin: 0px;
+    box-sizing: border-box;
 }
