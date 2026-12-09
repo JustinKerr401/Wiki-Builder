@@ -7,9 +7,13 @@ async function init(){
 
         document.getElementById("header").textContent = currentWiki + " Settings"
 
-        const wikiFontRequest = await fetch('currentWikiFont')
+        const wikiFontRequest = await fetch('/currentWikiFont')
         const font = await wikiFontRequest.json()
         document.getElementById("headerFont").value = font.wikiFont
+
+        const wikiColorPull = await fetch('/currentWikiColor')
+        const wikiColor = await wikiColorPull.json()
+        document.getElementById("colorPicker").value = wikiColor.color
 
 }
 
