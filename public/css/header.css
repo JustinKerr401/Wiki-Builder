@@ -41,18 +41,3 @@ header{
 .moveBtn:active{
     background-color: hsl(0, 0%, 100%);
 }
-
-.dropDown1, .dropDown2{
-    z-index: 1;
-    background-color: hsl(0, 0%, 87%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.navbarDiv{
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
