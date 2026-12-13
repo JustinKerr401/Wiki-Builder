@@ -204,6 +204,7 @@ router.get('/getPageSizes', async (req, res) => {
       .find({wiki: currentWiki}, {
         projection: {
           title: 1,
+          parent: 1,
           coverImages: 1,
           size: 1,
           _id: 0

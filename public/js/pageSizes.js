@@ -1,7 +1,9 @@
 const sortBtn = document.getElementById("sort")
 const message = document.getElementById("message")
+const filterAdder = document.getElementById("filterAdder")
 sortBtn.disabled = true
 let results = []
+let parents = []
 
 init()
 
@@ -13,6 +15,8 @@ async function init(){
 }
 
 sortBtn.addEventListener("click", sort)
+
+filterAdder.addEventListener("change", setFilter)
 
 function sort(){
     // Store variables
@@ -50,6 +54,7 @@ function sort(){
         // Set up "a"
         a.href = `/${page.title}`
         a.classList.add("pageLink")
+        a.setAttribute("parent", page.parent)
         // Set up "img"
         let pictureLink = ""
         if (page.coverImages != null){
@@ -70,5 +75,32 @@ function sort(){
         sortedPages.append(a)
         a.appendChild(img)
         a.appendChild(smallDiv)
+        // Note parent
+        parents.push(page.parent)
     }
+    // Sort parents (filters)
+    parents = [...new Set(parents)]
+    parents.sort()
+    // Add parents to filter
+    for (let parent of parents){
+        const option = document.createElement("option")
+        option.value = parent
+        option.textContent = parent
+        filterAdder.appendChild(option)
+    }
+}
+
+function setFilter(){
+    // If no filter, make everything visible
+    if (filterAdder.value === "") {
+        document.querySelectorAll("[parent]").forEach(a => {
+            a.style.display = "block"
+        })
+        return
+    }
+    // Iterate over each a element and hide if it doesn't match filter
+    document.querySelectorAll("[parent]").forEach(a => {
+        if (a.getAttribute("parent") !== filterAdder.value) a.style.display = "none"
+        else a.style.display = "block"
+    })
 }
