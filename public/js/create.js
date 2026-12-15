@@ -535,24 +535,29 @@ function addToSection(datatype, reference){
             break
 
         case "ulist":
+            // Holding div
             element = document.createElement("div")
             element.classList.add("ulist")
             element.style.border = "1px solid"
             element.style.padding = "10px"
             element.style.marginBottom = "15px"
-
+            // Add option button
             const button = document.createElement("button")
             button.textContent = "Add item to list"
             button.style.marginLeft = "20px"
             button.onclick = function(){
                 addListItem(button)
             }
-
+            // Remove icon tweak
             removeIcon.addEventListener("click", () => {
                 button.parentElement.parentElement.removeChild(button.parentElement)
             })
             removeIcon.classList.add("ulistDeleteIcon")
+            // List cursor
+            //const listCursor = document.createElement("hr")
+            // Append elements to DOM
             reference.parentElement.insertBefore(element, textCursor)
+            //element.appendChild(listCursor)
             element.appendChild(button)
             element.appendChild(removeIcon)
             break
