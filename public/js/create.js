@@ -398,7 +398,6 @@ function addSectionF(){
     const textCursor = document.createElement("hr")
     textCursor.classList.add("textCursor")
     section.appendChild(textCursor)
-    console.log("Added hr")
     // Finally, the section maintenance, well, section
     const mainSect = document.createElement("div")
     mainSect.id = "mainSectDiv"
@@ -486,7 +485,7 @@ function addSectionF(){
 // Add a datatype to a section based on the button pressed
 function addToSection(datatype, reference){
     // Reference to text corsor
-    const textCursor = reference.parentElement.querySelector("hr")
+    const textCursor = reference.parentElement.querySelector("hr.textCursor")
     // Icon to remove the element if desired
     const removeIcon = document.createElement("i")
     removeIcon.classList.add("fa-solid")
@@ -553,11 +552,26 @@ function addToSection(datatype, reference){
                 button.parentElement.parentElement.removeChild(button.parentElement)
             })
             removeIcon.classList.add("ulistDeleteIcon")
-            // List cursor
-            //const listCursor = document.createElement("hr")
+            // Cursor for list items
+            const listCursor = document.createElement("hr")
+            listCursor.classList.add("listCursor")
+            const listCursorUp = document.createElement("button")
+            listCursorUp.textContent = "⯅"
+            listCursorUp.onclick = () => moveListCursor("up", listCursor)
+            const listCursorLabel = document.createElement("label")
+            listCursorLabel.textContent = "move the list cursor"
+            listCursorLabel.style.margin = "10px"
+            const listCursorDown = document.createElement("button")
+            listCursorDown.textContent = "⯆"
+            listCursorDown.onclick = () => moveListCursor("down", listCursor)
             // Append elements to DOM
             reference.parentElement.insertBefore(element, textCursor)
-            //element.appendChild(listCursor)
+            element.appendChild(listCursor)
+            element.appendChild(listCursorUp)
+            element.appendChild(listCursorLabel)
+            element.appendChild(listCursorDown)
+            element.appendChild(document.createElement("br"))
+            element.appendChild(document.createElement("br"))
             element.appendChild(button)
             element.appendChild(removeIcon)
             break
@@ -579,7 +593,26 @@ function addToSection(datatype, reference){
                 daButton.parentElement.parentElement.removeChild(daButton.parentElement)
             })
             removeIcon.classList.add("olistDeleteIcon")
+            // Cursor for list items
+            const listCursor2 = document.createElement("hr")
+            listCursor2.classList.add("listCursor")
+            const listCursorUp2 = document.createElement("button")
+            listCursorUp2.textContent = "⯅"
+            listCursorUp2.onclick = () => moveListCursor("up", listCursor2)
+            const listCursorLabel2 = document.createElement("label")
+            listCursorLabel2.textContent = "move the list cursor"
+            listCursorLabel2.style.margin = "10px"
+            const listCursorDown2 = document.createElement("button")
+            listCursorDown2.textContent = "⯆"
+            listCursorDown2.onclick = () => moveListCursor("down", listCursor2)
+            // Append
             reference.parentElement.insertBefore(element, textCursor)
+            element.appendChild(listCursor2)
+            element.appendChild(listCursorUp2)
+            element.appendChild(listCursorLabel2)
+            element.appendChild(listCursorDown2)
+            element.appendChild(document.createElement("br"))
+            element.appendChild(document.createElement("br"))
             element.appendChild(daButton)
             element.appendChild(removeIcon)
             break
@@ -645,14 +678,16 @@ function addRadios(reference){
 
 function addListItem(reference){
     const removeIcon = createRemoveIcon(1, 1)
+
+    const cursor = reference.parentElement.querySelector(".listCursor")
     
     const input = document.createElement("textarea")
     input.style.marginLeft = "20px"
     input.style.width = "50%"
     input.style.height = "40px"
-    reference.parentElement.insertBefore(input, reference)
-    reference.parentElement.insertBefore(removeIcon, reference)
-    reference.parentElement.insertBefore(document.createElement("br"), reference)
+    reference.parentElement.insertBefore(input, cursor)
+    reference.parentElement.insertBefore(removeIcon, cursor)
+    reference.parentElement.insertBefore(document.createElement("br"), cursor)
     return input
 }
 
@@ -748,6 +783,14 @@ function upSection(){
 function downSection(){
     const bar = document.getElementById("sectionSelector")
     if (bar.nextElementSibling.tagName == "SECTION") bar.parentElement.insertBefore(bar, bar.nextElementSibling.nextElementSibling)
+}
+
+function moveListCursor(direction, cursor){
+    if (direction == "up" && cursor.previousElementSibling.previousElementSibling.previousElementSibling.tagName == "TEXTAREA"){
+        cursor.parentElement.insertBefore(cursor, cursor.previousElementSibling.previousElementSibling.previousElementSibling)
+    } else if (direction == "down" && cursor.nextElementSibling.tagName == "TEXTAREA") {
+        cursor.parentElement.insertBefore(cursor, cursor.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling)
+    }
 }
 
 // ------------------------ Saving ------------------------
