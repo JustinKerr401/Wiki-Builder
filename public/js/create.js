@@ -715,7 +715,7 @@ function getSectionType(element){
 }
 
 function moveTextCursorUp(mainSect){
-    const textCursor = mainSect.parentElement.querySelector("hr")
+    const textCursor = mainSect.parentElement.querySelector("hr.textCursor")
     let condition = textCursor.previousElementSibling
     console.log(condition)
     // Identify what percedes the hr to identify how far it should move
@@ -748,7 +748,7 @@ function moveTextCursorUp(mainSect){
 }
 
 function moveTextCursorDown(mainSect){
-    const textCursor = mainSect.parentElement.querySelector("hr")
+    const textCursor = mainSect.parentElement.querySelector("hr.textCursor")
     let condition = textCursor.nextElementSibling
     console.log(condition)
     // Identify what percedes the hr to identify how far it should move
