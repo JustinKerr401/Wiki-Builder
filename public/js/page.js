@@ -122,19 +122,19 @@ async function buildPage(page){
                 case "1":
                     element = document.createElement("h1")
                     element.classList.add("section_header")
-                    element.textContent = value
+                    element.textContent = value.charAt(0) === "*" ? value.slice(1) : value
                     sectionOb.appendChild(element)
                     break
                 case "2":
                     element = document.createElement("h2")
                     element.classList.add("section_header")
-                    element.textContent = value
+                    element.textContent = value.charAt(0) === "*" ? value.slice(1) : value
                     sectionOb.appendChild(element)
                     break
                 case "3":
                     element = document.createElement("h3")
                     element.classList.add("section_header")
-                    element.textContent = value
+                    element.textContent = value.charAt(0) === "*" ? value.slice(1) : value
                     sectionOb.appendChild(element)
                     break
                 case "i":

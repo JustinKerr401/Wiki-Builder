@@ -32,9 +32,11 @@ async function loadGraph() {
                 && value == p.title
                 && aHeader != p.title
                 && aHeader.split(" ")[0].toLowerCase()!="list"
+                && aHeader.charAt(0) !== "*"
                 && p.parent != "Plot"
                 && p.parent != "Ideas"
                 && p.parent != "Mana"){
+              console.log(aHeader)
               hasHeader = true
               header = aHeader
               if (value == p.title) console.log(`aHeader: ${aHeader}\np.title: ${p.title}`)

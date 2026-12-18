@@ -215,8 +215,9 @@ async function headerHover(mouseOver, holdingDiv, pageName){
 
                 // Case of a page
             else if (keyValuePair[0].charAt(0) == "p" 
-                && children.some(child => child.title === keyValuePair[1]) 
-                && header !== pageName ){
+                    && children.some(child => child.title === keyValuePair[1]) 
+                    && header !== pageName 
+                    && header.charAt(0) !== "*" ){
                 const index = children.findIndex(item => item.title === keyValuePair[1])
                 if (index !== -1) {
                     subPages.push(children[index].title)
