@@ -898,22 +898,18 @@ async function save(){
                         break
                     case "ulist":
                         sectionInfo[`ulist${objectIndex}`] = []
-                        const children = component.children
-                        for (let child of children){
-                            if (child.tagName === "TEXTAREA"){
-                                sectionInfo[`ulist${objectIndex}`].push(child.value)
-                                addToSearchText(component.value)
-                            }
+                        const children = component.querySelectorAll("textarea")
+                        for (let listItem of children){
+                            sectionInfo[`ulist${objectIndex}`].push(listItem.value)
+                            addToSearchText(listItem.value)
                         }
                         break
                     case "olist":
                         sectionInfo[`olist${objectIndex}`] = []
-                        const children2 = component.children
-                        for (let child of children2){
-                            if (child.tagName === "TEXTAREA"){
-                                sectionInfo[`olist${objectIndex}`].push(child.value)
-                                addToSearchText(component.value)
-                            }
+                        const children2 = component.querySelectorAll("textarea")
+                        for (let listItem of children2){
+                            sectionInfo[`olist${objectIndex}`].push(listItem.value)
+                            addToSearchText(listItem.value)
                         }
                         break
                     case "page":
