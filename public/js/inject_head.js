@@ -174,7 +174,7 @@ async function headerHover(mouseOver, holdingDiv, pageName){
 
     // Get children pages of the current hovering link
     const res = await fetch('/titles');
-    const children = (await res.json()).filter(p => p.parent == pageName);
+    let children = (await res.json()).filter(p => p.parent == pageName);
     // Iterate through the sections of parent page
     const contentsPull = await fetch(`/contents/${pageName}`);
     const contents = await contentsPull.json()
@@ -228,8 +228,25 @@ async function headerHover(mouseOver, holdingDiv, pageName){
     }
     // Any final subpages to add?
     if (subPages.length !== 0) createDropDownItem(mainDropDown, header, subPages)
-    // Any children left over?
+        // Add any children left over
     children.sort((a, b) => a.title.localeCompare(b.title));
+    // If any of the children left over have their own children, give them their own drop downs
+    for (let child of children){
+        // Get all pages, check for sub children
+        const res = await fetch('/titles')
+        const json = await res.json()
+        let subPages = []
+        for (let ob of json){
+            if (ob.parent === child.title) subPages.push(ob.title)
+        }
+        subPages.sort()
+        // If there are subPages, add them
+        if (subPages.length > 0) {
+            createDropDownItem(mainDropDown, child.title, subPages, true)
+            children = children.filter(item => item.title !== child.title);
+        }
+    }
+    // ANYONE LEFT OVER?!
     const headerLinkHolderRect = mainDropDown.parentElement.getBoundingClientRect()
     for (let child of children){
         const a = document.createElement("a")
@@ -247,15 +264,16 @@ async function headerHover(mouseOver, holdingDiv, pageName){
 }
 
 // Create an option for the main drop down menu with it's own dropdown via an eventlistener
-function createDropDownItem(mainDropDown, header, subPages){
+function createDropDownItem(mainDropDown, header, subPages, isLink){
     
     // Get relative locations to append to
     const headerLinkHolder = mainDropDown.parentElement
     const headerLinkHolderRect = headerLinkHolder.getBoundingClientRect()
     
     // Attach item to dom
-    const text = document.createElement("p")
+    const text = isLink ? document.createElement("a") : document.createElement("p")
     text.textContent = `${header} >`
+    if (isLink) text.href = `/${header}`
     text.style.width = `${headerLinkHolderRect.width}px`
     mainDropDown.appendChild(text)
 
